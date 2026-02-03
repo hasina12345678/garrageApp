@@ -1,0 +1,435 @@
+// Variables de couleurs basées sur votre maquette
+:host {
+  --primary-color: #292E4C;
+  --light-bg: #F8F2E6;
+  --accent-color: #D0C0A9;
+  --text-dark: #333333;
+  --text-light: #666666;
+  --white: #FFFFFF;
+  --shadow-color: rgba(41, 46, 76, 0.1);
+  --transition-speed: 0.3s;
+}
+
+ion-app {
+  background: var(--light-bg);
+  font-family: 'Sour Gummy', sans-serif;
+}
+// Header principal avec logo et déconnexion
+ion-header {
+  ion-toolbar {
+    --background: var(--light-bg) !important;
+    --color: var(--primary-color) !important;
+    --border-width: 0;
+    --min-height: 70px;
+    
+    ion-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-align: left;
+      padding-left: 16px;
+      color: var(--primary-color);
+      margin-top: 20px;
+    }
+    
+    // Positionnement du bouton déconnexion
+    ion-buttons[slot="end"] {
+      margin-right: 8px;
+      
+      ion-button {
+        --background: transparent;
+        --color: var(--primary-color) !important; // IMPORTANT
+        --background-hover: rgba(41, 46, 76, 0.1);
+        --background-activated: rgba(41, 46, 76, 0.2);
+        --border-radius: 8px;
+        --padding-start: 8px;
+        --padding-end: 8px;
+        height: 40px;
+        width: 40px;
+        margin: 0;
+        margin-left: 320px;
+        margin-top: 0px;
+        margin-bottom: 2px;
+        
+        // Option 1: Utiliser votre PNG
+        &::before {
+          content: '';
+          display: block;
+          width: 24px;
+          height: 24px;
+          background-image: url('../../../assets/icon/logout.png');
+          background-size: contain;
+          background-repeat: no-repeat;
+          background-position: center;
+        }
+        
+        // // Option 2: Styliser l'icône Ionic existante
+        // ion-icon {
+        //   font-size: 24px;
+        //   color: var(--primary-color) !important; // IMPORTANT
+        // }
+        
+        // Ajout d'un tooltip visuel
+        // position: relative;
+        
+        &::after {
+          content: 'Déconnexion';
+          position: absolute;
+          top: 100%;
+          left: 50%;
+          transform: translateX(-50%);
+          background: var(--primary-color);
+          color: var(--white);
+          padding: 6px 12px;
+          border-radius: 6px;
+          font-size: 12px;
+          font-weight: 500;
+          opacity: 0;
+          visibility: hidden;
+          transition: all var(--transition-speed);
+          white-space: nowrap;
+          z-index: 1000;
+          pointer-events: none;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        &:hover::after {
+          opacity: 1;
+          visibility: visible;
+          transform: translateX(-50%) translateY(8px);
+        }
+      }
+    }
+  }
+}
+
+// Navigation bar reste inchangée...
+
+// Navigation bar avec icônes personnalisées
+ion-toolbar:not([color="primary"]) {
+  --background: var(--white);
+  --min-height: 80px;
+  --border-width: 0;
+  box-shadow: 0 2px 12px var(--shadow-color);
+  
+  ion-segment {
+    --background: transparent;
+    
+    ion-segment-button {
+      --background: transparent;
+      --background-checked: transparent;
+      --background-hover: var(--light-bg);
+      --border-radius: 8px;
+      --indicator-color: transparent;
+      --color: var(--text-light);
+      --color-checked: var(--primary-color);
+      min-height: 70px;
+      position: relative;
+      overflow: visible;
+      margin: 0 2px;
+      padding: 0 16px;
+      
+      &::part(native) {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      
+      // Icônes personnalisées selon la page
+      &[value="accueil"] {
+        ion-label::before {
+          content: '';
+          display: block;
+          width: 28px;
+          height: 28px;
+          background-image: url('../../../assets/icon/home.png');
+          background-size: contain;
+          background-repeat: no-repeat;
+          background-position: center;
+          margin-bottom: 6px;
+          filter: grayscale(1) brightness(0.6);
+          transition: filter var(--transition-speed);
+        }
+        
+        &.segment-button-checked ion-label::before,
+        &:hover ion-label::before {
+          filter: grayscale(0) brightness(1);
+          background-image: url('../../../assets/icon/home.png');
+        }
+      }
+      
+      &[value="probleme"] {
+        ion-label::before {
+          content: '';
+          display: block;
+          width: 28px;
+          height: 28px;
+          background-image: url('../../../assets/icon/problem.png');
+          background-size: contain;
+          background-repeat: no-repeat;
+          background-position: center;
+          margin-bottom: 6px;
+          filter: grayscale(1) brightness(0.6);
+          transition: filter var(--transition-speed);
+        }
+        
+        &.segment-button-checked ion-label::before,
+        &:hover ion-label::before {
+          filter: grayscale(0) brightness(1);
+          background-image: url('../../../assets/icon/problem.png');
+        }
+      }
+      
+      &[value="voiture"] {
+        ion-label::before {
+          content: '';
+          display: block;
+          width: 28px;
+          height: 28px;
+          background-image: url('../../../assets/icon/car.png');
+          background-size: contain;
+          background-repeat: no-repeat;
+          background-position: center;
+          margin-bottom: 6px;
+          filter: grayscale(1) brightness(0.6);
+          transition: filter var(--transition-speed);
+        }
+        
+        &.segment-button-checked ion-label::before,
+        &:hover ion-label::before {
+          filter: grayscale(0) brightness(1);
+          background-image: url('../../../assets/icon/car.png');
+        }
+      }
+      
+      &[value="paiement"] {
+        ion-label::before {
+          content: '';
+          display: block;
+          width: 28px;
+          height: 28px;
+          background-image: url('../../../assets/icon/paiement.png');
+          background-size: contain;
+          background-repeat: no-repeat;
+          background-position: center;
+          margin-bottom: 6px;
+          filter: grayscale(1) brightness(0.6);
+          transition: filter var(--transition-speed);
+        }
+        
+        &.segment-button-checked ion-label::before,
+        &:hover ion-label::before {
+          filter: grayscale(0) brightness(1);
+          background-image: url('../../../assets/icon/paiement.png');
+        }
+      }
+      
+      &[value="notification"] {
+        ion-label::before {
+          content: '';
+          display: block;
+          width: 28px;
+          height: 28px;
+          background-image: url('../../../assets/icon/notification.png');
+          background-size: contain;
+          background-repeat: no-repeat;
+          background-position: center;
+          margin-bottom: 6px;
+          filter: grayscale(1) brightness(0.6);
+          transition: filter var(--transition-speed);
+        }
+        
+        &.segment-button-checked ion-label::before,
+        &:hover ion-label::before {
+          filter: grayscale(0) brightness(1);
+          background-image: url('../../../assets/icon/notification.png');
+        }
+      }
+      
+      // Effet de sélection
+      &.segment-button-checked {
+        ion-label {
+          color: var(--primary-color);
+          font-weight: 600;
+          position: relative;
+          
+          &::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 2px;
+          }
+        }
+      }
+      
+      ion-label {
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        margin-top: 4px;
+        transition: color var(--transition-speed);
+        text-transform: uppercase;
+      }
+      
+      &:hover {
+        --background: var(--light-bg);
+        
+        ion-label {
+          color: var(--primary-color);
+        }
+      }
+      
+      // Animation de focus
+      &::part(indicator-background) {
+        opacity: 0;
+      }
+    }
+  }
+}
+
+// Content area
+ion-content {
+  --background: var(--light-bg);
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  
+  // Effet de transition entre les pages
+  .page-content {
+    animation: fadeIn 0.3s ease-out;
+  }
+}
+
+// Animation de transition
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Style pour mobile
+@media (max-width: 768px) {
+  ion-header {
+    ion-toolbar[color="primary"] {
+      --min-height: 60px;
+      
+      ion-title {
+        font-size: 20px;
+        
+        &::before {
+          width: 24px;
+          height: 24px;
+          margin-right: 8px;
+        }
+      }
+      
+      ion-buttons ion-button {
+        height: 40px;
+        width: 40px;
+        
+        ion-icon {
+          font-size: 20px;
+        }
+      }
+    }
+  }
+  
+  ion-toolbar:not([color="primary"]) {
+    --min-height: 70px;
+    
+    ion-segment {
+      ion-segment-button {
+        min-height: 60px;
+        padding: 0 12px;
+        
+        ion-label::before {
+          width: 24px;
+          height: 24px;
+          margin-bottom: 4px;
+        }
+        
+        ion-label {
+          font-size: 10px;
+        }
+        
+        &.segment-button-checked ion-label::after {
+          width: 20px;
+          height: 2px;
+          bottom: -6px;
+        }
+      }
+    }
+  }
+}
+
+// Style pour très petits écrans
+@media (max-width: 480px) {
+  ion-toolbar:not([color="primary"]) {
+    ion-segment {
+      ion-segment-button {
+        padding: 0 8px;
+        min-width: 70px;
+        
+        ion-label::before {
+          width: 22px;
+          height: 22px;
+        }
+        
+        ion-label {
+          font-size: 9px;
+        }
+      }
+    }
+  }
+}
+
+// Effet de chargement
+.loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background: var(--light-bg);
+  
+  .loading-spinner {
+    width: 48px;
+    height: 48px;
+    border: 3px solid var(--accent-color);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 16px;
+  }
+  
+  .loading-text {
+    color: var(--text-light);
+    font-size: 14px;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Amélioration de l'accessibilité
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
