@@ -1,0 +1,7 @@
+{
+  "name": "garrageApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
